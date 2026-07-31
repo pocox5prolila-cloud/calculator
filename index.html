@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماشین حساب اختصاصی</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{
+    font-family:tahoma;
+    background:#f2f2f2;
+    padding:20px;
+}
+.box{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+textarea,input,button{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    font-size:18px;
+    box-sizing:border-box;
+}
+button{
+    background:#1976d2;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+#result{
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+    color:green;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>ماشین حساب اختصاصی</h2>
+
+<label>اعداد را با فاصله، ویرگول یا خط جدید وارد کنید:</label>
+
+<textarea id="numbers" rows="8"
+placeholder="2 3 4 5 6 7"></textarea>
+
+<label>عددی که باید از همه کم شود:</label>
+
+<input type="number" id="minusValue" placeholder="مثلاً 2 یا 700">
+
+<button onclick="calculate()">محاسبه</button>
+
+<div id="result">نتیجه: -</div>
+
+</div>
+
+<script>
+function calculate(){
+
+let text=document.getElementById("numbers").value;
+
+let minus=parseFloat(document.getElementById("minusValue").value);
+
+if(isNaN(minus)){
+alert("عدد ثابت را وارد کنید.");
+return;
+}
+
+let nums=text.split(/[\s,،]+/).filter(x=>x!="").map(Number);
+
+let sum=0;
+
+for(let i=0;i<nums.length;i++){
+sum+=nums[i]-minus;
+}
+
+document.getElementById("result").innerHTML="نتیجه نهایی: "+sum;
+
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("service-worker.js");
+  });
+}
+</script>
+
+</body>
+</html>
